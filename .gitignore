@@ -1,0 +1,6 @@
+# Workspaces de evaluación (artefactos temporales de desarrollo)
+*-workspace/
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
