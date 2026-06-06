@@ -1,0 +1,81 @@
+{
+  "skill_name": "requirements-engineer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Quiero un sistema de login para mi app web",
+      "expected_output": "El skill debe confirmar lo entendido, identificar ambigüedades y hacer 5-10 preguntas de clarificación agrupadas por categorías. NO debe implementar código.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "La respuesta confirma brevemente lo que se entendió del requisito antes de hacer preguntas",
+          "type": "qualitative"
+        },
+        {
+          "text": "La respuesta contiene preguntas de clarificación (mínimo 4) sin implementar código ni dar una solución técnica",
+          "type": "qualitative"
+        },
+        {
+          "text": "Las preguntas están agrupadas por categorías (ej: Funcional, Técnico, Usuarios, etc.)",
+          "type": "qualitative"
+        },
+        {
+          "text": "La respuesta NO contiene bloques de código de implementación (funciones, clases, SQL, HTML, etc.)",
+          "type": "qualitative"
+        },
+        {
+          "text": "Se pregunta sobre el tipo de autenticación (OAuth, JWT, usuario/contraseña, SSO, etc.) o sobre el stack existente",
+          "type": "qualitative"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Necesito que mi aplicación envíe notificaciones a los usuarios cuando haya cambios en sus pedidos",
+      "expected_output": "El skill debe preguntar sobre el tipo de notificaciones, la app existente, los eventos disparadores y la escala. NO debe implementar.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "La respuesta confirma brevemente lo entendido antes de hacer preguntas",
+          "type": "qualitative"
+        },
+        {
+          "text": "La respuesta pregunta sobre el canal de notificación (email, push, SMS, in-app, etc.)",
+          "type": "qualitative"
+        },
+        {
+          "text": "La respuesta pregunta qué eventos/estados del pedido disparan las notificaciones",
+          "type": "qualitative"
+        },
+        {
+          "text": "La respuesta NO contiene bloques de código de implementación",
+          "type": "qualitative"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Crea un dashboard para que el equipo de ventas vea sus métricas mensuales",
+      "expected_output": "El skill debe preguntar sobre métricas, fuente de datos, usuarios, permisos y stack. NO debe implementar.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "La respuesta confirma brevemente lo entendido antes de hacer preguntas",
+          "type": "qualitative"
+        },
+        {
+          "text": "La respuesta pregunta qué métricas específicas mostrar",
+          "type": "qualitative"
+        },
+        {
+          "text": "La respuesta pregunta sobre la fuente de datos (base de datos, CRM, Excel, API, etc.)",
+          "type": "qualitative"
+        },
+        {
+          "text": "La respuesta NO contiene bloques de código de implementación",
+          "type": "qualitative"
+        }
+      ]
+    }
+  ]
+}
