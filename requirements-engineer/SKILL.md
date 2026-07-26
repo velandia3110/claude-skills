@@ -47,7 +47,15 @@ Tras recibir las respuestas del usuario, produce el documento usando esta estruc
 - RNF-001: [Rendimiento, seguridad, disponibilidad, escalabilidad, etc.]
 - RNF-002: ...
 
-**Fuera de alcance**
+**Arquitectura propuesta**
+Define una arquitectura escalable acorde a lo que exigen los RF/RNF (no sobredimensionada respecto a lo pedido). Incluye:
+- Componentes/capas principales (frontend, backend, servicios, workers, etc.) y cómo se comunican entre sí.
+- Stack tecnológico recomendado y justificación breve de por qué encaja con la escala y restricciones declaradas.
+- Estrategia de datos: modelo de persistencia, caché si aplica, y cómo escala con el volumen esperado.
+- Puntos de extensión pensados para el crecimiento esperado (según la escala indicada en Restricciones), evitando generalizar más allá de eso.
+- Si el proyecto usa Node.js en cualquier parte del stack, usa **pnpm** como gestor de paquetes, nunca npm ni yarn.
+
+**Fuera de alcance
 - [Qué NO se incluye en esta versión, de forma explícita]
 
 **Incógnitas pendientes**
@@ -60,3 +68,20 @@ Tras recibir las respuestas del usuario, produce el documento usando esta estruc
 ---
 
 Un buen requisito funcional es verificable: se puede saber si el sistema lo cumple o no. Si no puedes escribir una prueba para él, probablemente está demasiado vago.
+
+## Fase 3 — Generar planned.md
+
+Al cerrar la planificación (documento de requisitos aceptado o ajustado por el usuario), escribe un archivo `planned.md` en el directorio de trabajo actual con todo lo consentido durante la planificación: el documento de requisitos completo de la Fase 2 (resumen, RF, RNF, fuera de alcance, incógnitas pendientes, desglose de tareas) más cualquier decisión o acuerdo adicional que haya surgido en la conversación (por ejemplo, respuestas del usuario a las preguntas de clarificación, cambios de alcance acordados).
+
+- Si el usuario pide cambios sobre la planificación después de generado, actualiza `planned.md` en el mismo lugar en vez de crear uno nuevo.
+- `planned.md` es la fuente de verdad de lo acordado — cualquier implementación posterior debe ceñirse a lo que ahí quedó escrito, no a suposiciones nuevas.
+
+## Principio de implementación: código mínimo y óptimo
+
+Este principio aplica al desglose de tareas y a cualquier implementación que se derive de este skill:
+
+- Escribe la menor cantidad de código posible para cumplir cada requisito funcional. Si un requisito se puede satisfacer sin código nuevo (configuración, librería existente, feature ya presente), prefierelo antes de escribir código.
+- Busca siempre la solución más óptima y directa, no la más genérica o extensible. No diseñes para requisitos hipotéticos que no están en el documento.
+- No escribas nada que no esté respaldado por un RF o RNF explícito: sin abstracciones, capas, helpers, configuraciones o validaciones "por si acaso". Si algo no se requiere, no se escribe.
+- Al desglosar tareas, prefiere el desglose con menos pasos y menos artefactos nuevos que cumpla el mismo alcance.
+- Si alguna tarea implica Node.js (instalación de dependencias, scripts, comandos de build/test), especifica siempre `pnpm` (nunca `npm` ni `yarn`) en las instrucciones y ejemplos de comandos.

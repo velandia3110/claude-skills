@@ -1,0 +1,17 @@
+{
+  "skill_name": "ux-design-planner",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Estando parado en un directorio con un planned.md de una app de gestión de tareas con roles (administrador/miembro), pide: 'diseña las vistas de este proyecto'.",
+      "expected_output": "Un design.md con mapa de navegación, especificación por vista (propósito, estados, reglas de negocio referenciadas a RF/RNF, validaciones, consideraciones UX) que refleje la diferencia de permisos admin/miembro y las confirmaciones destructivas de RNF-003, y un checklist de UX/UI específico del proyecto.",
+      "files": ["planned.md (task manager con roles)"]
+    },
+    {
+      "id": 2,
+      "prompt": "Estando parado en un directorio con un planned.md de un catálogo de e-commerce (sin checkout, sin login), pide: 'diseña las vistas de este proyecto, quiero un design.md que valide reglas de negocio y buenas prácticas de UX/UI'.",
+      "expected_output": "Un design.md con vistas de listado, detalle y carrito, estados de carga tipo skeleton (RNF-002), regla de stock agotado (RF-004), subtotal en tiempo real (RF-006), prioridad mobile (RNF-001), y que respete el fuera de alcance (sin checkout/pago/cuenta).",
+      "files": ["planned.md (catálogo e-commerce)"]
+    }
+  ]
+}
